@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartoonify Image | AI Photo Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        function updateUI() {
+            var style = document.getElementById("style_select").value;
+            var sliderDiv = document.getElementById("param_sliders");
+            sliderDiv.style.display = (style === "classic") ? "block" : "none";
+        }
+
+        function showLoading() {
+            document.getElementById("loader-overlay").style.display = "flex";
+        }
+    </script>
+</head>
+<body onload="updateUI()">
+    <div class="bg-animation"></div>
+
+    <div id="loader-overlay" class="loader-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>AI is painting your masterpiece...</p>
+    </div>
+
+    <div class="main-container">
+        <header>
+            <h1 class="glow-title">Cartoonify Image</h1>
+            <p class="subtitle">Elevate your photos with AI-powered artistic filters</p>
+        </header>
+    
+        <div class="glass-card">
+            <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+                <div class="form-group">
+                    <label>Choose Your Style</label>
+                    <select name="style" id="style_select" onchange="updateUI()" class="modern-select">
+                        <option value="classic">Classic Cartoon (Manual Tune)</option>
+                        <option value="ai_paint">Neural AI Style</option>
+                        <option value="glow">Neon Glow Effect</option>
+                        <option value="manga">B&W Manga Style</option>
+                        <option value="sketch">Pencil Sketch</option>
+                        <option value="sepia">Vintage Sepia</option>
+                    </select>
+                </div>
+
+                <div id="param_sliders" class="slider-section">
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <span>Edge Thickness</span>
+                            <span id="t_val" class="badge">9</span>
+                        </div>
+                        <input type="range" name="thickness" min="3" max="25" step="2" value="9" oninput="document.getElementById('t_val').innerText=this.value">
+                    </div>
+                    
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <span>Color Smoothness</span>
+                            <span id="s_val" class="badge">300</span>
+                        </div>
+                        <input type="range" name="smoothness" min="50" max="600" step="10" value="300" oninput="document.getElementById('s_val').innerText=this.value">
+                    </div>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <input type="file" name="image" id="file" class="hidden-input" required>
+                    <label for="file" class="file-btn">Upload Photo</label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Generate Magic ✨</button>
+            </form>
+        </div>
+
+        {% if processed %}
+        <div class="result-area">
+            <div class="comparison-grid">
+                <div class="img-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/input.jpg') }}?v={{ range(1, 9999) | random }}">
+                    <div class="img-tag">Original</div>
+                </div>
+                <div class="img-wrapper highlight">
+                    <img src="{{ url_for('static', filename='uploads/output.jpg') }}?v={{ range(1, 9999) | random }}">
+                    <div class="img-tag">Result</div>
+                </div>
+            </div>
+            <div class="footer-actions">
+                <a href="{{ url_for('static', filename='uploads/output.jpg') }}" download="cartoonified_image.jpg" class="btn-download">Download HD ⬇️</a>
+                <a href="/" class="btn-text">← Upload Another</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
