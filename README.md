@@ -33,6 +33,12 @@ CartoonifierProject/
 │   └── index.html      # Responsive Frontend with Loading States
 └── requirements.txt    # List of required Python package
 ```
+## 🚀 Quick Start
+1. Clone the repo: `git clone https://github.com/rehmatkaur25/Cartoonify-Image.git`
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the app: `python app.py`
+4. Access at: `http://127.0.0.1:5000`
+   
 ## ⚙️ Installation & Setup
  **Run the Application**;
    ```bash
